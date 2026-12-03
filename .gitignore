@@ -1,0 +1,12 @@
+# local AI-agent skills (installed tooling, not part of the site)
+.agents/
+.claude/
+skills-lock.json
+.taste-skill/
+
+# originals — optimized copies live in assets/img/
+image/
+a_localite_logo.jpg
+
+.DS_Store
+node_modules/
