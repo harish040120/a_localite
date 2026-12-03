@@ -3,124 +3,139 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>About us // a_localite</title>
-  <meta name="description" content="Why a_localite started, and the artist behind the pencil. Not a local by birth, but a local by curiosity.">
-  <meta name="theme-color" content="#000000">
-  <meta property="og:title" content="About us // a_localite">
+  <title>About · a_localite</title>
+  <meta name="description" content="Why a_localite started: a sketchbook by Tsrd, who grew up in Madurai and draws in Bangalore. Not a local by birth, but a local by curiosity.">
+  <meta name="theme-color" content="#B2A5A1">
+  <meta property="og:title" content="About a_localite">
   <meta property="og:description" content="The name came long before this page did.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/img/artist-sketch.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=IBM+Plex+Mono:wght@400&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <script>try{if(sessionStorage.getItem('al-nav')){document.documentElement.classList.add('is-arriving');sessionStorage.removeItem('al-nav')}}catch(e){}</script>
-  <noscript><style>.ahero__mark path{stroke-dashoffset:0!important}.ahero h1 .line>span{transform:none!important}.ahero__foot,.ahero .label{opacity:1!important}.portrait{--p:1!important}.signature text{stroke-dashoffset:0!important;fill-opacity:1!important}</style></noscript>
+  <script>
+    (function () {
+      try { if (sessionStorage.getItem('al-turn')) { document.documentElement.classList.add('is-turning-in'); sessionStorage.removeItem('al-turn'); } } catch (e) {}
+    })();
+  </script>
+  <noscript><style>.turner{display:none!important}.hand__ink path,.drawn path{stroke-dashoffset:0!important;opacity:1!important}.develop__photo{clip-path:none!important}.a-hero h1 .line>span{transform:none!important}.timeline__line .ink{stroke-dashoffset:0!important}</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="ruled" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"><span>view</span></div>
-  <div class="progress" aria-hidden="true"><i></i></div>
-  <div class="curtain" aria-hidden="true">
-    <svg viewBox="0 0 120 120"><path pathLength="1" d="M44 86 L62 34"/><path pathLength="1" d="M62 86 L80 34"/></svg>
-  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="graphite" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="1" seed="9" result="g"/>
+      <feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 1.75" result="gm"/>
+      <feComposite in="d" in2="gm" operator="in"/>
+    </filter>
+  </svg>
+  <div class="tooth" aria-hidden="true"></div>
+  <div class="gutter" aria-hidden="true"></div>
+  <div class="turner" aria-hidden="true"><div class="turner__leaf"></div></div>
 
   <header class="nav">
-    <a class="nav__brand" href="index.html" data-page aria-label="a_localite, home">a_localite //</a>
-    <a class="pbtn pbtn--back" href="index.html" data-page data-cursor="home"><span class="arr" aria-hidden="true">←</span> Home //</a>
+    <a class="nav__home" href="index.html" data-turn>a_localite</a>
+    <a class="ringed" href="index.html#sketchbook" data-turn>Sketches<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 8 C92 -2 190 5 194 27 C198 52 112 60 52 55 C10 51 2 31 14 18 C24 9 62 3 108 5"/></svg></a>
   </header>
 
   <main id="main">
-    <!-- hero -->
-    <section class="ahero">
-      <svg class="ahero__mark" viewBox="0 0 400 600" aria-hidden="true" focusable="false"><path pathLength="1" d="M70 560 L250 40"/><path pathLength="1" d="M190 560 L370 40"/><path pathLength="1" d="M78 548 L246 60"/></svg>
-      <div class="wrap">
-        <p class="label">about us //</p>
-        <h1 aria-label="Not a local by birth, but a local by curiosity.">
-          <span class="line" aria-hidden="true"><span style="--i:0">Not a local</span></span>
-          <span class="line" aria-hidden="true"><span style="--i:1"><em>by birth,</em></span></span>
-          <span class="line" aria-hidden="true"><span style="--i:2">but a local</span></span>
-          <span class="line" aria-hidden="true"><span style="--i:3">by curiosity.</span></span>
-        </h1>
-        <div class="ahero__foot">
-          <p>The name came long before this page did. This is where it came from, and the hand that holds the pencil.</p>
-          <p class="mono">madurai → bangalore → wherever the road goes //</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- why it started -->
-    <section class="sec why" id="why" aria-labelledby="why-h">
-      <div class="wrap">
-        <div class="sec__head">
-          <p class="label">01 — why it started</p>
-          <h2 id="why-h">A name for being at home<br><em>somewhere you weren't born.</em></h2>
-        </div>
-        <div class="why__grid">
-          <article class="note">
-            <span class="note__n" aria-hidden="true">i //</span>
-            <h3>Places that feel lived in</h3>
-            <p>Not the places people tell you to visit, but the ones people return to. The streets they walk every day. The café they don't think twice about. The restaurant with no queue, no hype, and somehow the best meal of the trip.</p>
-          </article>
-          <article class="note">
-            <span class="note__n" aria-hidden="true">ii //</span>
-            <h3>A local by curiosity</h3>
-            <p>Somewhere new, the visitor part never lasts long. Wander, sit, sketch, drink coffee, return to the same street more than once — until the place stops feeling unfamiliar. That's what LOCALITE means.</p>
-          </article>
-          <article class="note">
-            <span class="note__n" aria-hidden="true">iii //</span>
-            <h3>Keeping moments a little longer</h3>
-            <p>What stays isn't the answer to what art is supposed to be. It's the moments before the sketch exists — the places, conversations and details that linger. Sketching is how they're kept around.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- the artist -->
-    <section class="sec artist" id="artist" aria-labelledby="artist-h">
-      <div class="wrap artist__grid">
-        <figure class="portrait">
-          <div class="portrait__frame">
-            <img class="portrait__sketch" src="assets/img/artist-sketch.jpg" width="493" height="611" alt="" aria-hidden="true">
-            <img class="portrait__photo" src="assets/img/artist.jpg" width="493" height="611" loading="lazy" alt="Portrait of the artist behind a_localite, looking down and smiling, in a dark linen shirt">
-            <span class="portrait__edge" aria-hidden="true"></span>
+    <!-- who, in one screen: the portrait develops out of a pencil drawing -->
+    <section class="a-hero" aria-labelledby="about-h">
+      <div class="wrap a-hero__grid">
+        <figure class="develop" style="margin:0" data-develop>
+          <div class="develop__frame">
+            <img src="assets/img/artist-sketch.jpg" width="493" height="611" alt="" aria-hidden="true">
+            <img class="develop__photo" src="assets/img/artist.jpg" width="493" height="611" alt="Tsrd, the artist behind a_localite, looking down and smiling in a dark linen shirt">
+            <span class="develop__edge" aria-hidden="true"></span>
           </div>
-          <figcaption><span class="mono">from a sketch, into a photograph</span><span class="mono">//</span></figcaption>
+          <span class="tape tape--tl" aria-hidden="true"></span>
+          <div class="develop__note" aria-hidden="true">
+            <svg class="drawn" viewBox="0 0 100 70"><path pathLength="1" style="--d:.9s;--t:.5s" d="M92 64 C70 58 32 46 12 12"/><path pathLength="1" style="--d:1.35s;--t:.3s" d="M6 30 L10 10 L29 15"/></svg>
+            <!--hand:tsrd--><svg class="hand" viewBox="-3 -106 250 76" style="--ar:3.287;--total:1.60s" aria-hidden="true" focusable="false"><g class="hand__ink"><path pathLength="1" style="--d:0.00s;--t:0.13s" d="M30.4 -82.2C29.3 -82.1 26.2 -81.2 24.1 -81.6C22.1 -82.0 19.5 -83.0 17.9 -84.6C16.4 -86.1 14.8 -89.0 14.8 -91.1C14.9 -93.2 16.1 -95.7 18.2 -97.1C20.3 -98.6 24.3 -99.3 27.3 -99.8C30.3 -100.2 32.4 -100.3 36.0 -99.9C39.5 -99.4 45.0 -97.8 48.5 -97.3C52.1 -96.9 54.9 -96.8 57.4 -97.3C59.9 -97.7 62.5 -99.6 63.5 -100.0"/><path pathLength="1" style="--d:0.18s;--t:0.20s" d="M48.7 -97.1C47.7 -93.6 44.8 -82.3 42.8 -75.7C40.8 -69.1 38.7 -62.7 36.6 -57.6C34.6 -52.5 32.5 -48.1 30.4 -45.1C28.3 -42.1 26.0 -41.2 24.0 -39.7C21.9 -38.2 20.2 -36.8 18.2 -36.2C16.3 -35.6 14.3 -35.6 12.3 -36.1C10.2 -36.6 7.6 -37.6 6.1 -39.2C4.6 -40.9 3.6 -43.8 3.1 -45.8C2.6 -47.9 2.6 -50.0 3.0 -51.5C3.5 -52.9 4.3 -54.1 5.8 -54.6C7.4 -55.1 10.2 -55.1 12.3 -54.6C14.3 -54.2 17.0 -52.3 18.0 -51.9"/><path pathLength="1" style="--d:0.43s;--t:0.10s" d="M57.4 -51.4C58.5 -53.0 61.9 -58.3 63.5 -60.9C65.1 -63.4 66.5 -66.8 67.0 -66.7C67.5 -66.6 65.4 -63.1 66.3 -60.5C67.3 -58.0 71.1 -53.8 72.7 -51.3C74.2 -48.9 74.9 -47.7 75.5 -45.7C76.0 -43.7 77.0 -40.9 76.1 -39.4C75.1 -37.9 70.8 -37.1 69.7 -36.6"/><path pathLength="1" style="--d:0.58s;--t:0.22s" d="M57.8 -39.3C58.8 -38.7 60.6 -36.4 63.6 -36.0C66.6 -35.6 72.7 -36.1 75.8 -36.6C78.9 -37.2 80.7 -38.4 82.1 -39.4C83.6 -40.4 83.1 -40.8 84.6 -42.8C86.0 -44.7 88.8 -48.3 90.9 -51.3C93.0 -54.2 95.7 -57.7 97.3 -60.2C98.9 -62.8 99.9 -66.5 100.3 -66.6C100.7 -66.7 98.3 -61.8 99.8 -60.8C101.3 -59.8 107.4 -61.2 109.5 -60.7C111.6 -60.2 112.0 -59.3 112.5 -57.8C112.9 -56.4 112.6 -54.5 112.0 -51.9C111.4 -49.2 109.3 -44.2 108.8 -42.2C108.4 -40.1 108.9 -40.3 109.5 -39.4C110.0 -38.5 111.2 -37.1 112.2 -36.6C113.1 -36.1 113.8 -35.7 115.3 -36.2C116.8 -36.7 119.8 -38.5 121.3 -39.6C122.7 -40.7 122.4 -40.9 123.9 -42.8C125.5 -44.7 129.3 -49.7 130.4 -51.1"/><path pathLength="1" style="--d:0.86s;--t:0.24s" d="M157.7 -54.8C157.1 -55.7 155.8 -59.0 154.2 -60.5C152.7 -62.0 150.6 -63.2 148.6 -63.7C146.6 -64.2 144.2 -64.0 142.2 -63.5C140.2 -62.9 138.0 -61.5 136.5 -60.5C135.0 -59.6 134.4 -59.2 133.3 -57.8C132.2 -56.3 130.6 -53.8 130.1 -51.8C129.6 -49.8 129.6 -47.8 130.2 -45.8C130.7 -43.8 131.7 -41.1 133.3 -39.5C134.8 -38.0 137.6 -37.0 139.7 -36.5C141.8 -36.0 143.9 -36.0 145.8 -36.5C147.7 -37.0 149.8 -37.8 151.2 -39.3C152.7 -40.9 150.7 -35.7 154.4 -45.8C158.0 -55.9 170.0 -90.9 173.1 -99.9"/><path pathLength="1" style="--d:1.15s;--t:0.10s" d="M160.4 -63.3C159.9 -60.8 158.1 -52.4 157.6 -48.5C157.1 -44.6 156.7 -41.8 157.3 -39.7C157.8 -37.7 159.8 -36.8 160.9 -36.2C161.9 -35.6 162.2 -35.9 163.6 -36.4C165.0 -36.8 167.8 -38.0 169.3 -39.0C170.9 -40.1 171.3 -40.5 172.9 -42.6C174.5 -44.6 177.9 -50.0 178.9 -51.5"/><path pathLength="1" style="--d:1.30s;--t:0.10s" d="M200.9 -34.0C202.4 -38.5 206.8 -53.0 209.9 -61.0C213.1 -69.0 218.3 -78.5 219.9 -82.0"/><path pathLength="1" style="--d:1.45s;--t:0.10s" d="M217.9 -34.0C219.4 -38.5 223.8 -53.0 226.9 -61.0C230.1 -69.0 235.3 -78.5 236.9 -82.0"/></g></svg><!--/hand-->
+          </div>
         </figure>
 
-        <div class="artist__copy">
-          <p class="label">02 — the artist</p>
-          <h2 id="artist-h">The hand behind the pencil.</h2>
-          <p>Raised in Madurai, among temples and street corners where art is simply part of the day. Now sketching out of Bangalore — and out of whichever city is kind enough to offer a chair and a cup of coffee.</p>
-          <p>For years the question was what art was supposed to be. Creation, inspiration, originality — the answer never stayed still long enough. The sketchbook did. <em>a_localite</em> is what it has been collecting.</p>
-          <dl class="facts">
-            <div><dt>grew up in</dt><dd>Madurai</dd></div>
-            <div><dt>based in</dt><dd>Bangalore</dd></div>
-            <div><dt>medium</dt><dd>Pencil on paper</dd></div>
-            <div><dt>fuelled by</dt><dd>Coffee, unhurried</dd></div>
-          </dl>
-          <div class="signature" data-reveal="draw" aria-label="Signed, Tsrd">
-            <svg viewBox="0 0 320 120" aria-hidden="true"><text x="6" y="90">Tsrd //</text></svg>
-          </div>
+        <div>
+          <h1 id="about-h" aria-label="Not a local by birth, but a local by curiosity.">
+            <span class="line" aria-hidden="true"><span style="--i:0">Not a local</span></span>
+            <span class="line" aria-hidden="true"><span style="--i:1"><em>by birth,</em> but</span></span>
+            <span class="line" aria-hidden="true"><span style="--i:2">a local by</span></span>
+            <span class="line" aria-hidden="true"><span style="--i:3"><em>curiosity.</em></span></span>
+          </h1>
+          <p class="a-hero__intro">a_localite is the sketchbook of Tsrd: pencil drawings of the streets, cafés and corners that start to feel familiar after the second or third visit. Tsrd grew up in Madurai and draws from Bangalore.</p>
+          <p class="a-hero__meta ui"><span>Pencil on paper</span><span>Drawn on location</span><span>Bangalore</span></p>
         </div>
       </div>
     </section>
 
-    <!-- the letter -->
-    <section class="sec letter" id="letter" aria-labelledby="letter-h">
+    <!-- what the word means -->
+    <section class="a-def" aria-labelledby="def-h">
       <div class="wrap">
-        <div class="sec__head" style="text-align:center;justify-items:center">
-          <p class="label">03 — in the artist's words</p>
-          <h2 id="letter-h">A letter, before the sketches<span class="sig"></span></h2>
+        <div class="a-def__card">
+          <h2 class="a-def__word" id="def-h">lo<span>·</span>cal<span>·</span>ite</h2>
+          <p class="a-def__pos">noun</p>
+          <ol>
+            <li>A local by curiosity, not by birth.</li>
+            <li>Someone who wanders, sits, sketches and drinks coffee somewhere new, and returns to the same street more than once, until the place stops feeling unfamiliar.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- why it started, in order -->
+    <section class="a-why" aria-labelledby="why-h">
+      <div class="wrap">
+        <div class="a-why__head" data-write>
+          <span style="display:block;width:min(300px,64vw)"><!--hand:why--><svg class="hand" viewBox="-6 -106 567 113" style="--ar:5.037;--total:4.18s" aria-hidden="true" focusable="false"><g class="hand__ink"><path pathLength="1" style="--d:0.00s;--t:0.10s" d="M8.7 -63.3C7.7 -62.4 4.2 -60.4 2.7 -57.9C1.2 -55.4 0.2 -50.8 -0.3 -48.2C-0.7 -45.5 -0.4 -44.0 0.1 -42.1C0.7 -40.2 1.4 -37.7 3.0 -36.7C4.5 -35.7 7.5 -35.7 9.5 -36.2C11.4 -36.7 12.8 -38.1 14.8 -39.6C16.8 -41.1 20.3 -44.3 21.4 -45.2"/><path pathLength="1" style="--d:0.15s;--t:0.71s" d="M27.6 -63.5C26.5 -60.5 22.0 -49.7 21.0 -45.7C20.0 -41.8 21.0 -41.3 21.5 -39.8C22.0 -38.3 22.6 -37.3 24.1 -36.6C25.6 -36.0 28.5 -35.6 30.5 -36.0C32.5 -36.4 34.1 -37.5 36.1 -39.1C38.1 -40.8 41.0 -43.3 42.6 -45.8C44.1 -48.4 44.9 -51.3 45.4 -54.3C45.8 -57.3 44.7 -64.4 45.3 -63.9C45.8 -63.4 47.5 -53.8 48.6 -51.3C49.7 -48.7 50.3 -49.0 51.8 -48.5C53.3 -48.1 55.7 -48.1 57.6 -48.6C59.6 -49.1 61.8 -49.5 63.7 -51.5C65.7 -53.5 66.8 -56.4 69.3 -60.4C71.9 -64.4 76.9 -72.0 78.9 -75.5C81.0 -79.1 80.5 -79.2 81.4 -81.8C82.4 -84.4 84.0 -88.5 84.6 -91.0C85.1 -93.6 85.3 -95.5 84.8 -97.0C84.4 -98.5 83.4 -100.1 81.8 -100.1C80.3 -100.1 77.1 -98.7 75.6 -97.1C74.2 -95.6 73.9 -93.9 73.0 -90.8C72.0 -87.7 71.0 -83.6 70.0 -78.6C69.0 -73.6 68.0 -67.7 66.9 -60.7C65.8 -53.6 63.4 -38.8 63.4 -36.2C63.3 -33.6 65.6 -42.6 66.7 -45.2C67.7 -47.7 68.2 -48.9 69.8 -51.5C71.3 -54.1 74.0 -58.7 76.0 -60.7C77.9 -62.7 79.4 -63.0 81.4 -63.5C83.5 -63.9 86.7 -63.8 88.2 -63.3C89.8 -62.8 90.1 -62.1 90.6 -60.6C91.1 -59.2 91.6 -57.0 91.2 -54.5C90.8 -51.9 88.9 -47.7 88.3 -45.1C87.7 -42.5 87.1 -40.5 87.6 -39.1C88.1 -37.7 90.2 -37.1 91.2 -36.6C92.3 -36.1 92.5 -35.7 93.9 -36.2C95.4 -36.6 98.5 -38.2 100.0 -39.2C101.6 -40.2 101.8 -40.3 103.3 -42.3C104.9 -44.3 107.4 -47.8 109.3 -51.4C111.3 -55.0 115.3 -64.9 115.2 -63.9C115.2 -62.9 110.0 -49.3 109.0 -45.2C108.0 -41.1 108.7 -40.8 109.2 -39.3C109.7 -37.8 110.4 -36.6 111.9 -36.1C113.4 -35.7 116.1 -36.1 118.2 -36.6C120.3 -37.1 122.1 -37.6 124.2 -39.0C126.3 -40.5 128.6 -42.5 130.6 -45.2C132.6 -47.8 135.2 -53.3 136.1 -54.9"/><path pathLength="1" style="--d:0.91s;--t:0.26s" d="M139.8 -64.0C136.7 -54.8 124.8 -19.1 121.2 -9.0C117.6 1.1 119.5 -4.9 118.0 -3.4C116.5 -1.8 113.7 0.2 112.3 0.2C110.9 0.2 109.9 -1.9 109.4 -3.4C108.9 -4.9 108.9 -6.4 109.4 -8.8C109.8 -11.3 110.3 -15.1 112.3 -18.2C114.2 -21.2 118.0 -24.7 121.0 -27.2C124.0 -29.8 127.9 -32.0 130.4 -33.5C132.9 -35.1 133.5 -35.2 136.0 -36.7C138.5 -38.2 142.1 -40.0 145.3 -42.5C148.4 -45.0 153.3 -50.2 154.9 -51.8"/><path pathLength="1" style="--d:1.22s;--t:0.10s" d="M212.5 -78.7C212.4 -78.3 211.6 -76.6 212.1 -76.1C212.5 -75.6 214.7 -75.3 215.2 -75.8C215.7 -76.3 215.6 -78.6 215.0 -79.1C214.5 -79.7 212.4 -79.0 211.8 -79.0"/><path pathLength="1" style="--d:1.37s;--t:0.16s" d="M203.0 -51.7C204.0 -53.7 208.9 -64.4 208.9 -63.4C208.9 -62.4 203.9 -49.8 203.0 -45.8C202.0 -41.8 202.8 -41.1 203.4 -39.5C204.0 -37.9 205.5 -36.9 206.4 -36.3C207.3 -35.7 207.4 -35.6 208.9 -36.2C210.3 -36.7 213.6 -38.5 215.1 -39.5C216.6 -40.5 216.3 -40.3 217.8 -42.3C219.4 -44.3 222.4 -48.5 224.5 -51.5C226.5 -54.6 228.2 -57.1 230.2 -60.5C232.2 -64.0 235.5 -70.4 236.5 -72.4"/><path pathLength="1" style="--d:1.58s;--t:0.17s" d="M245.1 -99.7C242.0 -90.7 230.0 -55.4 227.0 -45.4C223.9 -35.4 226.4 -41.1 226.9 -39.6C227.5 -38.1 228.6 -37.0 230.2 -36.4C231.8 -35.8 234.2 -35.6 236.2 -36.1C238.3 -36.5 240.9 -38.3 242.4 -39.3C244.0 -40.3 244.3 -40.1 245.7 -42.1C247.2 -44.2 250.3 -50.1 251.2 -51.7"/><path pathLength="1" style="--d:1.80s;--t:0.10s" d="M227.0 -75.6L248.5 -76.1"/><path pathLength="1" style="--d:1.95s;--t:0.10s" d="M299.7 -51.7C300.9 -53.2 304.9 -58.3 306.4 -60.7C308.0 -63.1 308.6 -66.4 309.0 -66.4C309.4 -66.3 308.1 -62.8 309.1 -60.3C310.1 -57.8 313.6 -54.1 315.1 -51.5C316.5 -49.0 317.4 -47.3 317.8 -45.2C318.3 -43.1 318.7 -40.7 317.8 -39.2C316.9 -37.7 313.2 -36.6 312.3 -36.1"/><path pathLength="1" style="--d:2.10s;--t:0.12s" d="M300.2 -39.3C301.1 -38.8 302.8 -37.0 305.8 -36.6C308.9 -36.1 315.3 -36.2 318.4 -36.6C321.5 -37.0 322.9 -38.2 324.4 -39.1C325.9 -40.1 325.8 -40.2 327.3 -42.3C328.8 -44.5 331.3 -48.8 333.3 -51.9C335.3 -55.0 337.2 -57.5 339.2 -61.0C341.3 -64.5 344.6 -70.9 345.7 -72.8"/><path pathLength="1" style="--d:2.27s;--t:0.17s" d="M354.9 -99.6C351.8 -90.6 339.3 -55.4 336.3 -45.4C333.2 -35.3 335.8 -40.8 336.4 -39.3C336.9 -37.9 338.1 -37.2 339.6 -36.7C341.1 -36.2 343.4 -35.8 345.4 -36.3C347.4 -36.7 350.1 -38.4 351.7 -39.5C353.2 -40.6 353.3 -40.8 354.7 -42.7C356.2 -44.7 359.5 -49.8 360.5 -51.2"/><path pathLength="1" style="--d:2.49s;--t:0.10s" d="M336.1 -76.1L357.5 -76.0"/><path pathLength="1" style="--d:2.64s;--t:0.46s" d="M388.0 -54.8C387.5 -55.8 386.6 -59.5 385.0 -60.9C383.4 -62.3 380.6 -62.9 378.5 -63.3C376.5 -63.7 374.8 -63.7 372.9 -63.3C370.9 -62.9 368.4 -61.8 366.8 -60.9C365.2 -59.9 364.5 -59.1 363.4 -57.6C362.3 -56.0 360.7 -53.5 360.2 -51.5C359.8 -49.5 360.1 -47.6 360.7 -45.5C361.3 -43.4 362.3 -40.6 363.8 -39.0C365.2 -37.5 367.4 -36.8 369.4 -36.4C371.4 -35.9 373.7 -35.6 375.8 -36.1C377.9 -36.6 380.3 -37.8 381.8 -39.4C383.2 -40.9 383.2 -41.3 384.7 -45.4C386.2 -49.4 390.3 -63.1 390.9 -63.6C391.4 -64.1 388.3 -52.4 387.9 -48.4C387.5 -44.4 387.7 -41.8 388.2 -39.8C388.7 -37.7 389.8 -36.9 390.8 -36.3C391.8 -35.7 392.7 -35.9 394.2 -36.3C395.8 -36.8 398.7 -37.9 400.2 -39.0C401.7 -40.1 401.5 -40.7 403.0 -42.8C404.5 -44.9 407.1 -48.6 409.2 -51.6C411.2 -54.5 414.1 -57.8 415.5 -60.4C417.0 -62.9 417.4 -66.7 417.8 -66.8C418.2 -66.8 416.3 -61.7 417.9 -60.7C419.5 -59.6 425.4 -61.1 427.5 -60.6C429.7 -60.1 430.1 -59.3 430.6 -57.7C431.2 -56.2 431.2 -53.9 430.7 -51.4C430.1 -48.9 427.8 -44.6 427.3 -42.6C426.7 -40.6 427.0 -40.4 427.5 -39.4C427.9 -38.3 429.0 -36.9 430.0 -36.4C430.9 -35.9 431.7 -36.0 433.2 -36.6C434.8 -37.2 437.7 -38.7 439.2 -39.7C440.6 -40.7 440.5 -40.7 442.1 -42.7C443.6 -44.6 446.2 -48.6 448.3 -51.6C450.5 -54.6 452.8 -57.4 454.8 -60.9C456.9 -64.4 459.7 -70.6 460.7 -72.6"/><path pathLength="1" style="--d:3.15s;--t:0.17s" d="M469.8 -100.4C466.7 -91.2 454.3 -55.6 451.2 -45.4C448.2 -35.2 450.8 -40.8 451.4 -39.3C451.9 -37.9 453.0 -37.2 454.5 -36.7C456.0 -36.2 458.3 -35.9 460.4 -36.4C462.4 -36.9 465.0 -38.6 466.6 -39.6C468.2 -40.5 468.3 -40.1 469.8 -42.1C471.4 -44.1 475.0 -50.1 476.0 -51.8"/><path pathLength="1" style="--d:3.38s;--t:0.10s" d="M451.2 -75.4L472.5 -75.8"/><path pathLength="1" style="--d:3.53s;--t:0.17s" d="M479.1 -42.2C480.0 -42.7 483.3 -44.4 484.8 -45.4C486.3 -46.4 487.1 -46.6 488.1 -48.1C489.2 -49.7 490.6 -52.9 491.1 -54.9C491.5 -56.9 491.3 -58.9 490.8 -60.4C490.3 -61.9 489.0 -63.4 488.0 -64.0C487.1 -64.5 486.6 -64.2 485.0 -63.6C483.4 -63.1 480.1 -62.2 478.5 -60.7C477.0 -59.1 476.1 -56.9 475.6 -54.3C475.1 -51.8 475.1 -47.6 475.6 -45.2C476.1 -42.7 477.0 -41.0 478.6 -39.5C480.2 -38.0 483.2 -36.6 485.2 -36.1C487.2 -35.7 488.8 -36.1 490.7 -36.6C492.7 -37.1 495.2 -38.2 496.8 -39.1C498.4 -40.0 498.8 -40.1 500.4 -42.1C501.9 -44.1 505.1 -49.6 506.0 -51.1"/><path pathLength="1" style="--d:3.75s;--t:0.24s" d="M533.0 -54.7C532.5 -55.7 531.5 -59.0 530.1 -60.5C528.7 -62.1 526.6 -63.1 524.6 -63.7C522.6 -64.3 520.1 -64.5 517.9 -64.0C515.8 -63.6 513.3 -62.0 511.9 -60.9C510.4 -59.7 510.2 -58.8 509.3 -57.2C508.3 -55.7 506.6 -53.5 506.1 -51.5C505.6 -49.5 505.9 -47.3 506.4 -45.4C506.9 -43.4 507.7 -41.3 509.3 -39.8C510.8 -38.2 513.6 -36.7 515.5 -36.2C517.5 -35.7 518.9 -36.0 520.9 -36.6C522.9 -37.2 526.0 -38.2 527.5 -39.7C529.0 -41.2 526.6 -35.5 530.1 -45.5C533.6 -55.6 545.4 -91.0 548.5 -100.0"/><path pathLength="1" style="--d:4.03s;--t:0.10s" d="M536.3 -63.4C535.7 -60.9 533.5 -52.4 533.0 -48.4C532.5 -44.4 532.6 -41.5 533.2 -39.6C533.8 -37.6 535.5 -37.1 536.5 -36.6C537.5 -36.1 537.7 -36.0 539.3 -36.5C540.8 -37.0 544.2 -38.3 545.7 -39.4C547.2 -40.4 546.8 -40.7 548.3 -42.8C549.8 -44.9 553.6 -50.3 554.7 -51.8"/></g></svg><!--/hand--></span>
+          <h2 id="why-h">Five things that came before this page.</h2>
         </div>
 
-        <article class="letter__sheet">
+        <div class="timeline" data-timeline>
+          <svg class="timeline__line" viewBox="0 0 16 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path class="track" d="M8 0 C3 120 13 240 7 380 C2 520 14 660 8 800 C4 900 10 960 8 1000"/>
+            <path class="ink" pathLength="1" d="M8 0 C3 120 13 240 7 380 C2 520 14 660 8 800 C4 900 10 960 8 1000"/>
+          </svg>
+
+          <article class="chapter">
+            <span class="chapter__dot" aria-hidden="true"></span>
+            <div><span class="chapter__kicker ui">Madurai</span><h3>A city that taught noticing</h3></div>
+            <p>Tsrd grew up in Madurai, where art has quietly existed for centuries: in temples, on streets, and in the hands of artisans whose work becomes part of everyday life. The lesson it left: the most interesting things are often the ones people stop noticing.</p>
+          </article>
+          <article class="chapter">
+            <span class="chapter__dot" aria-hidden="true"></span>
+            <div><span class="chapter__kicker ui">For years</span><h3>A question that wouldn't stay still</h3></div>
+            <p>What is art supposed to be? Creation, inspiration, originality. Every answer moved before it could settle.</p>
+          </article>
+          <article class="chapter">
+            <span class="chapter__dot" aria-hidden="true"></span>
+            <div><span class="chapter__kicker ui">What stayed</span><h3>The moments before a sketch</h3></div>
+            <p>The places, conversations, details and feelings that lingered long after the moment had passed. Sketching became the way to keep them around a little longer.</p>
+          </article>
+          <article class="chapter">
+            <span class="chapter__dot" aria-hidden="true"></span>
+            <div><span class="chapter__kicker ui">Somewhere new</span><h3>A habit, then a name</h3></div>
+            <p>In a new city the visitor part never lasted long: wander, sit, sketch, drink coffee, go back to the same street. LOCALITE was the word for that habit, long before there was a page to put it on.</p>
+          </article>
+          <article class="chapter">
+            <span class="chapter__dot" aria-hidden="true"></span>
+            <div><span class="chapter__kicker ui">Now</span><h3>This sketchbook</h3></div>
+            <p>Places that felt familiar before they should have, cities that welcomed kindly, coffee that lasted longer than necessary, and ordinary days that somehow felt worth remembering.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- the artist's own words, in full -->
+    <section class="a-letter" aria-labelledby="letter-h">
+      <div class="wrap">
+        <h2 class="vh" id="letter-h">A letter from Tsrd</h2>
+        <article class="letter">
           <span class="tape tape--l" aria-hidden="true"></span>
           <span class="tape tape--r" aria-hidden="true"></span>
-          <div class="letter__head"><span class="mono">a_localite //</span><span class="mono">page 01</span></div>
           <div class="letter__body">
             <p>The name came long before this page did.</p>
             <p>I've always liked places that felt lived in. Not necessarily the places people tell you to visit, but the ones people return to. The streets they walk every day. The café they don't think twice about. The restaurant with no queue, no hype, and somehow the best meal of the trip.</p>
@@ -142,42 +157,37 @@
               <span>And ordinary days that somehow felt worth remembering.</span>
             </p>
             <p>For now, that's all there is to know.</p>
-            <p class="quiet">The rest can wait.</p>
-            <p class="quiet"><em style="color:inherit">Someday.</em></p>
+            <p class="soft">The rest can wait.</p>
+            <p class="soft"><em>Someday.</em></p>
           </div>
-          <div class="letter__sign">
-            <div class="signature signature--dark" data-reveal="draw" aria-label="Signed, Tsrd">
-              <svg viewBox="0 0 320 120" aria-hidden="true"><text x="6" y="90">Tsrd //</text></svg>
-            </div>
-          </div>
+          <div class="letter__sign" data-write><!--hand:tsrd--><svg class="hand" viewBox="-3 -106 250 76" style="--ar:3.287;--total:1.60s" aria-hidden="true" focusable="false"><g class="hand__ink"><path pathLength="1" style="--d:0.00s;--t:0.13s" d="M30.4 -82.2C29.3 -82.1 26.2 -81.2 24.1 -81.6C22.1 -82.0 19.5 -83.0 17.9 -84.6C16.4 -86.1 14.8 -89.0 14.8 -91.1C14.9 -93.2 16.1 -95.7 18.2 -97.1C20.3 -98.6 24.3 -99.3 27.3 -99.8C30.3 -100.2 32.4 -100.3 36.0 -99.9C39.5 -99.4 45.0 -97.8 48.5 -97.3C52.1 -96.9 54.9 -96.8 57.4 -97.3C59.9 -97.7 62.5 -99.6 63.5 -100.0"/><path pathLength="1" style="--d:0.18s;--t:0.20s" d="M48.7 -97.1C47.7 -93.6 44.8 -82.3 42.8 -75.7C40.8 -69.1 38.7 -62.7 36.6 -57.6C34.6 -52.5 32.5 -48.1 30.4 -45.1C28.3 -42.1 26.0 -41.2 24.0 -39.7C21.9 -38.2 20.2 -36.8 18.2 -36.2C16.3 -35.6 14.3 -35.6 12.3 -36.1C10.2 -36.6 7.6 -37.6 6.1 -39.2C4.6 -40.9 3.6 -43.8 3.1 -45.8C2.6 -47.9 2.6 -50.0 3.0 -51.5C3.5 -52.9 4.3 -54.1 5.8 -54.6C7.4 -55.1 10.2 -55.1 12.3 -54.6C14.3 -54.2 17.0 -52.3 18.0 -51.9"/><path pathLength="1" style="--d:0.43s;--t:0.10s" d="M57.4 -51.4C58.5 -53.0 61.9 -58.3 63.5 -60.9C65.1 -63.4 66.5 -66.8 67.0 -66.7C67.5 -66.6 65.4 -63.1 66.3 -60.5C67.3 -58.0 71.1 -53.8 72.7 -51.3C74.2 -48.9 74.9 -47.7 75.5 -45.7C76.0 -43.7 77.0 -40.9 76.1 -39.4C75.1 -37.9 70.8 -37.1 69.7 -36.6"/><path pathLength="1" style="--d:0.58s;--t:0.22s" d="M57.8 -39.3C58.8 -38.7 60.6 -36.4 63.6 -36.0C66.6 -35.6 72.7 -36.1 75.8 -36.6C78.9 -37.2 80.7 -38.4 82.1 -39.4C83.6 -40.4 83.1 -40.8 84.6 -42.8C86.0 -44.7 88.8 -48.3 90.9 -51.3C93.0 -54.2 95.7 -57.7 97.3 -60.2C98.9 -62.8 99.9 -66.5 100.3 -66.6C100.7 -66.7 98.3 -61.8 99.8 -60.8C101.3 -59.8 107.4 -61.2 109.5 -60.7C111.6 -60.2 112.0 -59.3 112.5 -57.8C112.9 -56.4 112.6 -54.5 112.0 -51.9C111.4 -49.2 109.3 -44.2 108.8 -42.2C108.4 -40.1 108.9 -40.3 109.5 -39.4C110.0 -38.5 111.2 -37.1 112.2 -36.6C113.1 -36.1 113.8 -35.7 115.3 -36.2C116.8 -36.7 119.8 -38.5 121.3 -39.6C122.7 -40.7 122.4 -40.9 123.9 -42.8C125.5 -44.7 129.3 -49.7 130.4 -51.1"/><path pathLength="1" style="--d:0.86s;--t:0.24s" d="M157.7 -54.8C157.1 -55.7 155.8 -59.0 154.2 -60.5C152.7 -62.0 150.6 -63.2 148.6 -63.7C146.6 -64.2 144.2 -64.0 142.2 -63.5C140.2 -62.9 138.0 -61.5 136.5 -60.5C135.0 -59.6 134.4 -59.2 133.3 -57.8C132.2 -56.3 130.6 -53.8 130.1 -51.8C129.6 -49.8 129.6 -47.8 130.2 -45.8C130.7 -43.8 131.7 -41.1 133.3 -39.5C134.8 -38.0 137.6 -37.0 139.7 -36.5C141.8 -36.0 143.9 -36.0 145.8 -36.5C147.7 -37.0 149.8 -37.8 151.2 -39.3C152.7 -40.9 150.7 -35.7 154.4 -45.8C158.0 -55.9 170.0 -90.9 173.1 -99.9"/><path pathLength="1" style="--d:1.15s;--t:0.10s" d="M160.4 -63.3C159.9 -60.8 158.1 -52.4 157.6 -48.5C157.1 -44.6 156.7 -41.8 157.3 -39.7C157.8 -37.7 159.8 -36.8 160.9 -36.2C161.9 -35.6 162.2 -35.9 163.6 -36.4C165.0 -36.8 167.8 -38.0 169.3 -39.0C170.9 -40.1 171.3 -40.5 172.9 -42.6C174.5 -44.6 177.9 -50.0 178.9 -51.5"/><path pathLength="1" style="--d:1.30s;--t:0.10s" d="M200.9 -34.0C202.4 -38.5 206.8 -53.0 209.9 -61.0C213.1 -69.0 218.3 -78.5 219.9 -82.0"/><path pathLength="1" style="--d:1.45s;--t:0.10s" d="M217.9 -34.0C219.4 -38.5 223.8 -53.0 226.9 -61.0C230.1 -69.0 235.3 -78.5 236.9 -82.0"/></g></svg><!--/hand--></div>
         </article>
       </div>
     </section>
 
-    <!-- back to the sketchbook -->
-    <section class="sec back" id="keep-looking" aria-labelledby="back-h">
-      <div class="wrap back__inner">
-        <p class="label">04 — keep looking</p>
+    <section class="a-back" aria-labelledby="back-h">
+      <div class="a-back__inner wrap">
         <h2 id="back-h">The sketchbook is open.</h2>
-        <a class="pbtn pbtn--lg pbtn--back" href="index.html#sketchbook" data-page data-cursor="home"><span class="arr" aria-hidden="true">←</span> Back to the sketches //</a>
+        <a class="ringed ringed--big" href="index.html#sketchbook" data-turn>Turn its pages<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 8 C92 -2 190 5 194 27 C198 52 112 60 52 55 C10 51 2 31 14 18 C24 9 62 3 108 5"/></svg></a>
       </div>
     </section>
   </main>
 
-  <footer class="contact" id="contact" aria-labelledby="contact-h">
+  <footer class="cover-back" id="contact" aria-labelledby="hello">
+    <span class="cover__band" aria-hidden="true"></span>
     <div class="wrap">
-      <div class="contact__big">
-        <p class="label" id="contact-h">say hello //</p>
-        <a class="contact__mail ulink" href="mailto:alocalite@gmail.com" data-cursor="write"><span class="emoji" aria-hidden="true">📬</span>alocalite@gmail.com</a>
-        <p class="contact__city">Bangalore</p>
+      <div class="cover-back__inner" data-write>
+        <h2 class="vh" id="hello">Say hello</h2>
+        <div class="cover-back__hello"><!--hand:hello--><svg class="hand" viewBox="-6 -106 354 112" style="--ar:3.174;--total:2.54s" aria-hidden="true" focusable="false"><g class="hand__ink"><path pathLength="1" style="--d:0.00s;--t:0.10s" d="M-0.1 -51.4C0.9 -53.0 4.6 -58.3 6.1 -60.9C7.6 -63.5 8.2 -66.8 8.7 -66.8C9.3 -66.8 8.4 -63.4 9.4 -60.9C10.4 -58.4 13.4 -54.3 14.8 -51.7C16.2 -49.2 17.3 -47.6 17.9 -45.6C18.6 -43.5 19.5 -41.2 18.6 -39.7C17.6 -38.1 13.2 -36.6 12.1 -36.0"/><path pathLength="1" style="--d:0.15s;--t:0.10s" d="M-0.0 -39.1C1.0 -38.7 2.8 -37.2 5.9 -36.7C8.9 -36.3 15.4 -36.1 18.5 -36.6C21.6 -37.1 22.8 -38.7 24.3 -39.7C25.8 -40.7 25.9 -40.7 27.4 -42.7C28.8 -44.6 32.3 -50.0 33.3 -51.4"/><path pathLength="1" style="--d:0.30s;--t:0.40s" d="M60.9 -54.4C60.3 -55.5 59.1 -59.1 57.5 -60.6C56.0 -62.1 53.5 -62.9 51.4 -63.4C49.4 -63.9 47.4 -64.1 45.4 -63.7C43.3 -63.3 40.8 -62.0 39.3 -60.9C37.9 -59.9 37.7 -59.0 36.7 -57.4C35.7 -55.8 33.9 -53.1 33.3 -51.1C32.8 -49.2 33.0 -47.6 33.6 -45.6C34.1 -43.6 35.1 -40.8 36.6 -39.3C38.0 -37.8 40.0 -37.2 42.1 -36.7C44.1 -36.2 46.7 -36.1 48.8 -36.5C50.9 -36.9 53.2 -37.6 54.6 -39.1C56.0 -40.6 55.7 -41.6 57.2 -45.6C58.8 -49.7 63.1 -63.2 63.8 -63.6C64.4 -64.0 61.4 -52.1 60.9 -48.1C60.4 -44.1 60.2 -41.4 60.7 -39.4C61.2 -37.4 63.0 -36.7 64.0 -36.2C64.9 -35.7 64.8 -36.1 66.3 -36.6C67.8 -37.1 71.3 -38.1 72.8 -39.1C74.4 -40.1 74.3 -40.4 75.8 -42.5C77.4 -44.7 80.1 -48.4 82.2 -51.9C84.2 -55.4 88.2 -64.7 88.1 -63.6C88.1 -62.6 83.0 -49.6 82.0 -45.5C80.9 -41.5 81.2 -40.7 81.7 -39.1C82.2 -37.6 83.5 -36.7 85.1 -36.2C86.6 -35.8 89.0 -35.9 91.1 -36.5C93.1 -37.0 95.4 -38.0 97.4 -39.5C99.3 -41.0 100.9 -43.1 102.9 -45.5C104.9 -48.0 108.1 -52.8 109.2 -54.3"/><path pathLength="1" style="--d:0.75s;--t:0.26s" d="M111.9 -63.4C109.0 -54.3 97.6 -18.9 94.1 -8.8C90.5 1.3 92.1 -4.3 90.6 -2.9C89.1 -1.4 86.6 -0.1 85.1 -0.2C83.7 -0.2 82.7 -1.4 82.1 -3.0C81.5 -4.5 81.0 -6.9 81.5 -9.4C82.0 -12.0 83.0 -15.1 85.1 -18.0C87.2 -21.0 91.0 -24.7 94.0 -27.2C97.0 -29.7 100.5 -31.4 103.0 -33.0C105.4 -34.6 106.3 -35.1 108.8 -36.7C111.3 -38.2 115.1 -39.8 118.1 -42.3C121.2 -44.8 125.6 -50.1 127.1 -51.6"/><path pathLength="1" style="--d:1.06s;--t:0.39s" d="M175.9 -51.5C176.9 -53.1 179.3 -56.9 181.7 -60.9C184.2 -65.0 188.6 -72.3 190.6 -75.8C192.6 -79.3 192.9 -79.4 193.9 -81.9C194.9 -84.4 196.3 -88.1 196.7 -90.7C197.2 -93.2 197.2 -95.6 196.6 -97.1C196.1 -98.6 195.0 -99.7 193.5 -99.7C192.0 -99.6 189.1 -98.1 187.7 -96.7C186.3 -95.3 186.2 -94.2 185.2 -91.2C184.2 -88.1 182.6 -83.5 181.6 -78.4C180.5 -73.3 179.9 -67.6 179.0 -60.6C178.1 -53.6 176.1 -39.0 176.1 -36.5C176.1 -33.9 178.0 -42.9 178.9 -45.4C179.8 -47.9 180.0 -49.0 181.5 -51.6C182.9 -54.1 185.8 -58.6 187.8 -60.6C189.8 -62.6 191.6 -63.1 193.6 -63.6C195.7 -64.2 198.5 -64.5 200.1 -64.0C201.7 -63.5 202.8 -62.1 203.2 -60.6C203.7 -59.1 203.3 -57.4 202.9 -54.9C202.4 -52.4 200.9 -48.1 200.4 -45.5C199.9 -42.8 199.5 -40.7 199.9 -39.2C200.3 -37.6 201.9 -36.7 202.9 -36.2C203.9 -35.7 204.4 -35.7 205.9 -36.2C207.5 -36.7 210.5 -38.1 212.0 -39.2C213.5 -40.3 213.4 -40.7 215.0 -42.8C216.6 -44.8 220.4 -50.0 221.4 -51.4"/><path pathLength="1" style="--d:1.50s;--t:0.71s" d="M224.0 -42.6C225.1 -43.1 229.1 -44.5 230.6 -45.5C232.2 -46.4 232.1 -46.8 233.0 -48.3C233.9 -49.9 235.6 -52.5 236.1 -54.5C236.7 -56.5 236.9 -58.8 236.5 -60.3C236.0 -61.9 234.7 -63.2 233.6 -63.8C232.6 -64.4 231.7 -64.6 230.2 -64.0C228.6 -63.4 225.9 -61.7 224.3 -60.2C222.8 -58.7 221.4 -57.3 220.9 -54.8C220.4 -52.4 220.7 -48.3 221.3 -45.7C221.9 -43.2 223.1 -41.4 224.6 -39.7C226.1 -38.1 228.3 -36.5 230.3 -36.0C232.4 -35.5 234.6 -35.9 236.6 -36.5C238.7 -37.0 241.3 -38.2 242.7 -39.1C244.1 -40.1 243.8 -40.1 245.3 -42.2C246.8 -44.3 249.6 -48.6 251.6 -51.7C253.7 -54.7 255.0 -56.5 257.6 -60.6C260.1 -64.7 264.8 -72.6 266.9 -76.1C268.9 -79.6 268.8 -79.1 269.8 -81.6C270.9 -84.1 272.6 -88.3 273.1 -90.9C273.5 -93.4 273.1 -95.2 272.5 -96.7C271.9 -98.2 271.0 -99.8 269.5 -99.8C268.0 -99.8 265.1 -98.6 263.6 -97.0C262.1 -95.5 261.7 -93.6 260.8 -90.6C259.8 -87.5 258.9 -84.4 257.9 -78.8C256.9 -73.3 255.5 -63.8 254.9 -57.3C254.3 -50.8 254.1 -43.3 254.5 -39.8C254.9 -36.3 256.3 -36.8 257.3 -36.2C258.3 -35.7 258.8 -36.0 260.4 -36.6C262.0 -37.1 265.4 -38.8 266.9 -39.7C268.4 -40.6 268.0 -40.2 269.5 -42.1C271.0 -44.1 274.0 -48.6 276.0 -51.6C278.0 -54.6 279.0 -56.4 281.5 -60.4C284.0 -64.3 288.9 -71.9 291.0 -75.5C293.1 -79.0 293.1 -79.2 294.1 -81.7C295.1 -84.3 296.6 -88.2 297.0 -90.7C297.4 -93.2 297.2 -95.2 296.7 -96.7C296.1 -98.2 295.1 -99.7 293.7 -99.7C292.3 -99.8 289.5 -98.6 288.0 -97.2C286.6 -95.8 286.0 -94.3 284.9 -91.2C283.9 -88.2 283.0 -84.4 281.9 -78.9C280.9 -73.4 279.0 -64.5 278.6 -58.0C278.1 -51.4 278.5 -43.2 279.0 -39.6C279.6 -35.9 280.7 -36.6 281.6 -36.1C282.5 -35.6 283.0 -36.0 284.5 -36.6C286.1 -37.1 289.3 -38.6 290.9 -39.6C292.5 -40.5 292.8 -40.2 294.3 -42.2C295.9 -44.2 299.2 -50.0 300.2 -51.6"/><path pathLength="1" style="--d:2.26s;--t:0.24s" d="M318.6 -63.9C317.5 -63.9 314.4 -64.2 312.3 -63.7C310.2 -63.2 307.6 -61.8 306.0 -60.8C304.4 -59.8 303.6 -59.1 302.6 -57.5C301.7 -56.0 300.4 -53.3 300.0 -51.3C299.6 -49.3 299.7 -47.4 300.2 -45.5C300.7 -43.5 301.7 -41.3 303.2 -39.7C304.7 -38.2 307.3 -36.7 309.3 -36.1C311.2 -35.5 312.8 -35.8 314.8 -36.3C316.7 -36.8 319.3 -38.1 320.8 -39.2C322.4 -40.2 323.0 -40.9 324.0 -42.5C325.0 -44.1 326.4 -46.8 326.9 -48.8C327.3 -50.8 327.3 -52.4 326.9 -54.5C326.5 -56.5 325.9 -59.5 324.4 -61.0C322.9 -62.5 319.6 -63.6 318.0 -63.5C316.4 -63.4 315.3 -61.9 314.8 -60.5C314.3 -59.0 314.4 -56.8 315.0 -54.8C315.5 -52.7 316.7 -49.7 318.1 -48.2C319.6 -46.6 321.4 -45.9 323.9 -45.4C326.4 -44.8 330.5 -44.6 333.1 -45.1C335.7 -45.6 338.0 -47.3 339.6 -48.4C341.1 -49.4 341.8 -50.9 342.3 -51.5"/></g></svg><!--/hand--></div>
+        <a class="cover-back__mail" href="mailto:alocalite@gmail.com"><span class="mailbox" aria-hidden="true">📬</span>alocalite@gmail.com</a>
+        <p class="cover-back__city">Bangalore</p>
       </div>
-      <div class="contact__row">
-        <span class="mono">© <span data-year>2026</span> a_localite //</span>
-        <a class="mono ulink" href="index.html" data-page>home //</a>
-        <a class="mono ulink" href="#main">back to top ↑</a>
+      <div class="cover-back__row ui">
+        <span>© <span data-year>2026</span></span>
+        <a href="index.html" data-turn>The sketches</a>
+        <a href="#main">Back to the first page ↑</a>
       </div>
     </div>
-    <div class="contact__wordmark" aria-hidden="true">a_localite //</div>
   </footer>
 
   <script src="js/main.js" defer></script>
