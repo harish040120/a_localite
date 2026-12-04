@@ -49,4 +49,4 @@ python3 tools/handwriting.py
 python3 -m http.server 8000
 ```
 
-📬 alocalite@gmail.com · Bangalore
+📬 alocalite@gmail.com · [Instagram @a_localite_](https://www.instagram.com/a_localite_/) · Bangalore
