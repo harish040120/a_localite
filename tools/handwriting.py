@@ -30,6 +30,7 @@ PHRASES = {
     'blr':       ('Blr', 'scripts', 'slashes'),
     'bangalore': ('Bangalore', 'scripts', None),
     'closer':    ('look closer', 'scripts', None),
+    'warmup':    ('warm up', 'scripts', None),
 }
 
 

@@ -221,6 +221,53 @@ p { margin: 0; text-wrap: pretty; }
 }
 .is-intro-done .pencil { opacity: 1; translate: 0 0; }
 
+/* the corner above the name, desktop only: what's left on the desk after a warm-up */
+.hero-props { display: none; }
+@media (min-width: 1024px) {
+  .hero-props {
+    --nw: min(860px, (100vw - 2 * var(--edge) - clamp(24px, 4vw, 70px)) * 7 / 11);   /* the written name's width */
+    grid-area: name; align-self: stretch; display: grid; align-items: center;
+    margin: 1vh 0 calc(var(--nw) * 0.2 + 2vh); container-type: size; pointer-events: none; color: var(--graphite);
+  }
+  .hero-props__stage { position: relative; width: min(100cqw, 100cqh * 820 / 340); aspect-ratio: 820 / 340; }
+  .hero-props__stage > * { position: absolute; display: block; }
+  .prop { width: 100%; height: auto; overflow: visible; }
+  .sk--study { left: 0; top: 0; width: 51.2%; }
+  .sk--arrow { left: 12.4%; top: 67%; width: 8.5%; }
+  .hero-props__note { left: 0; top: 78%; width: 13.5%; color: var(--lead); }
+  .hero-props__note .hand__ink path { stroke-width: 3.4; }
+  .sk--scale { left: 57.3%; top: 5.3%; width: 36.6%; }
+  .hero-props__eraser { left: 58.5%; top: 50%; width: 20.7%; rotate: -9deg; }
+  .prop--crumbs { left: 79.6%; top: 46%; width: 7.3%; fill: #E2DCD9; stroke: var(--lead); stroke-opacity: 0.4; stroke-width: 0.8; }
+  .hero-props__shaving { left: 87%; top: 58%; width: 9.8%; rotate: 20deg; }
+  .prop--eraser, .prop--shaving { filter: drop-shadow(-5px 8px 5px rgba(0, 0, 0, 0.26)); }
+
+  .hero-props .sk path { stroke-width: var(--w, 1.2); }
+  .hero-props .sk .faint { stroke-opacity: 0.42; }
+  .sk__label { font-family: var(--ui); font-size: 10.5px; letter-spacing: 0.08em; fill: var(--lead); opacity: 0; transition: opacity 700ms ease 1.4s; }
+  .is-intro-done .sk__label { opacity: 1; }
+  .is-intro-done .hero-props .drawn path {
+    transition: stroke-dashoffset var(--t) var(--ease-pen) calc(var(--d) + 0.2s), opacity 0s linear calc(var(--d) + 0.2s);
+    stroke-dashoffset: 0; opacity: 1;
+  }
+  .is-intro-done .hero-props__note .hand__ink path { animation: pen var(--t) var(--ease-pen) calc(var(--d) + 2.6s) both; }
+
+  /* the eraser, crumbs and shaving are set down the way the pencil is */
+  .hero-props__eraser, .prop--crumbs, .hero-props__shaving { opacity: 0; translate: 26px -18px; transition: opacity 800ms ease 400ms, translate 1200ms var(--ease-out) 400ms; }
+  .prop--crumbs { transition-delay: 900ms; }
+  .is-intro-done .hero-props__eraser, .is-intro-done .prop--crumbs, .is-intro-done .hero-props__shaving { opacity: 1; translate: 0 0; }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-props__eraser, .hero-props__shaving { pointer-events: auto; }
+    .prop--eraser, .prop--shaving { transition: transform 260ms var(--ease-out); }
+    .hero-props__eraser:hover .prop--eraser { transform: translateY(-4px) rotate(-4deg); }
+    .hero-props__shaving:hover .prop--shaving { transform: rotate(-24deg) scale(1.04); }
+  }
+
+  /* a bigger logo and nav link, now there's room for them */
+  .nav__home { font-size: 23px; }
+  .nav .ringed { font-size: 17px; }
+}
+
 /* ------------------------------------------------------------------ page 2 · the name, inked in */
 .p-ink { position: relative; height: 240vh; }
 .p-ink__pin { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; display: grid; align-content: center; padding-block: calc(var(--nav) + 20px) 40px; }
@@ -484,6 +531,7 @@ html.is-turning-in.is-turn-go .turner__leaf { animation: leaf-open 820ms var(--e
   .cover-stage, .turner { display: none !important; }
   .hand__ink path, .drawn path, .drawn ellipse, .drawn circle { stroke-dashoffset: 0 !important; opacity: 1 !important; animation: none !important; transition: none !important; }
   .p-hero__motto, .p-hero__foot, .pencil { opacity: 1 !important; transform: none !important; translate: 0 0 !important; }
+  .hero-props__eraser, .prop--crumbs, .hero-props__shaving, .sk__label { opacity: 1 !important; translate: 0 0 !important; transition: none !important; }
   .hero-art img { -webkit-mask-image: none; mask-image: none; }
   .viewer, .viewer__img { transition: none; }
   .p-ink { height: auto; }
