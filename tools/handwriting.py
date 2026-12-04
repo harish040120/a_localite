@@ -26,6 +26,10 @@ PHRASES = {
     'why':       ('why it started', 'scripts', None),
     'rest':      ('the rest can wait', 'scripts', None),
     'someday':   ('someday.', 'scripts', None),
+    'glenelg':   ('Glenelg beach', 'scripts', None),
+    'blr':       ('Blr', 'scripts', 'slashes'),
+    'bangalore': ('Bangalore', 'scripts', None),
+    'closer':    ('look closer', 'scripts', None),
 }
 
 

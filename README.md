@@ -10,12 +10,11 @@ Live: https://harish040120.github.io/a_localite/
 The site is built as a sketchbook on toned paper.
 
 - **Home** (`index.html`)
-  - A black cover with an elastic band swings open, and the name is written stroke by stroke, like pencil.
+  - The cover is the logo, *l o c a l i t e //*, on a dark board. It swings open and the name is written stroke by stroke while a detail of the Glenelg drawing inks in beside it.
   - On desktop, moving the mouse over the first page leaves faint graphite marks.
-  - The story of the name inks in word by word as you scroll.
-  - The habit is a rebus: *I wander, I sit, I sketch, I drink coffee*, with the little drawings sketched in.
-  - The sketchbook sits on a dark desk. Drag the pages by the corner, swipe them on a phone, or use the arrows, keys or thumbnails.
-  - Then Madurai, the list, and the back cover with the contact.
+  - The story of the name inks in word by word as you scroll; the habit is a rebus with the little drawings sketched in.
+  - The drawings: Glenelg Beach on the dark desk (a loupe follows the mouse; click or tap for full size, tap again to zoom where you tapped), three details up close, then Bangalore.
+  - Where the drawings come from: Madurai, Glenelg Beach, Bangalore. Then the list, and the back cover with the contact.
 - **About** (`about.html`)
   - The portrait develops out of a pencil drawing.
   - A dictionary entry for *localite*.
@@ -29,15 +28,11 @@ Moving between the two pages turns a page.
 - `#B2A5A1` toned page · `#171717` graphite · `#32292A` soft lead · `#373A3D` construction line · `#FFFFFF` white charcoal · `#000000` cover, elastic and ink
 - Newsreader (display and reading) and Archivo (small UI text). Every handwritten word is a real single-stroke path, not a font.
 
-## Adding your own sketches
+## The sketches
 
-The book holds generated stand-in sketches (`assets/sketches/*.svg`, made by `tools/make-sketches.mjs`). To use real scans:
+The drawings live in `assets/sketches/`: `Sketch_1.jpeg` (Glenelg Beach) and `Sketch_2.jpeg` (Bangalore), with smaller copies (`-900.jpg`, `-600.jpg`) for phones and the details in `assets/sketches/details/`.
 
-1. Put the scans in `assets/sketches/` (jpg or webp, around 1600px on the long side).
-2. In `index.html`, inside `<section id="sketchbook">`, change the `<img>` in each `.leaf__front`. Change its `data-title`, the page label, and the note on the back of the previous leaf to match.
-3. Change the matching thumbnail in `.contents`.
-
-To add a page, copy a whole `.leaf` block and a thumbnail `<li>`. Then renumber the `data-go` values and the "02 / 07" notes.
+To add a drawing, put the scan in `assets/sketches/` and copy a `<figure class="plate">` block in `index.html`. Set `data-zoom`, `data-w` and `data-h` on its button to the full-size file and its pixel size, and write an `alt` that says what is in the drawing.
 
 ## Changing the handwriting
 

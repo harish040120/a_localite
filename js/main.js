@@ -60,6 +60,7 @@
 
     const writeName = () => {
       name.classList.add('is-written');
+      setTimeout(() => root.classList.add('is-inking'), reduce ? 0 : 500);   // the drawing inks in while the name is written
       const t = reduce ? 0 : totalOf($('svg', name));
       setTimeout(() => { root.classList.add('is-intro-done'); cue && cue.classList.add('is-written'); }, Math.max(0, t - 500));
     };
@@ -170,159 +171,73 @@
   onScroll();
   if (reduce && tl) { tlInk.style.strokeDashoffset = '0'; chapters.forEach((c) => c.classList.add('is-reached')); }
 
-  /* ------------------------------------------------ the sketchbook: pages you can turn */
-  const book = $('[data-book]');
-  if (book) {
-    const leaves = $$('.leaf', book);
-    const n = leaves.length;
-    const angle = leaves.map(() => 0);           // 0 = lying on the right, -180 = turned to the left
-    const springs = new Map();                   // leaf index -> { v, target, zeta }
-    const titleEl = $('[data-book-title]');
-    const countEl = $('[data-book-count]');
-    const prevBtn = $('[data-prev]');
-    const nextBtn = $('[data-next]');
-    const thumbs = $$('[data-go]');
-    const single = () => matchMedia('(max-width: 700px)').matches;
-    const pageW = () => leaves[0].offsetWidth;
-
-    const shades = leaves.map((l) => $$('.leaf__shade', l));
-    function paint(i) {
-      const a = angle[i];
-      leaves[i].style.transform = `rotateY(${a.toFixed(2)}deg)`;
-      const t = Math.min(1, Math.abs(a) / 180);
-      shades[i][0].style.opacity = (Math.sin(t * Math.PI) * 0.28 * (t < 0.5 ? 1 : 0)).toFixed(3);
-      shades[i][1].style.opacity = (Math.sin(t * Math.PI) * 0.28 * (t >= 0.5 ? 1 : 0)).toFixed(3);
-    }
-    function current() { return angle.filter((a) => a < -90).length; }
-    function stack() {
-      const moving = new Set(springs.keys());
-      if (drag) moving.add(drag.i);
-      leaves.forEach((l, i) => {
-        const turned = angle[i] < -90;
-        l.style.zIndex = moving.has(i) ? 2 * n + 2 : (turned ? n + i : 2 * n - i);
-      });
-    }
-    function label() {
-      const c = current();
-      const leaf = leaves[Math.min(c, n - 1)];
-      if (c >= n) { titleEl.textContent = 'The last page, for now'; countEl.textContent = `${n} of ${n}`; }
-      else { titleEl.textContent = leaf.dataset.title; countEl.textContent = `${c + 1} of ${n}`; }
-      prevBtn.disabled = c === 0;
-      nextBtn.disabled = c >= n;
-      thumbs.forEach((b, i) => b.setAttribute('aria-current', String(i === Math.min(c, n - 1))));
-      leaves.forEach((l, i) => {
-        const visibleFront = i === c, visibleBack = i === c - 1;
-        $('.leaf__front', l).setAttribute('aria-hidden', String(!visibleFront));
-        $('.leaf__back', l).setAttribute('aria-hidden', String(!visibleBack || single()));
-      });
-    }
-
-    // a small spring engine: angle in degrees, time in seconds
-    let raf = 0, last = 0;
-    function run(now) {
-      const dt = Math.min(0.032, (now - last) / 1000 || 0.016);
-      last = now;
-      springs.forEach((s, i) => {
-        const k = reduce ? 600 : 170;
-        const c = 2 * Math.sqrt(k) * s.zeta;
-        const steps = 4, h = dt / steps;
-        for (let j = 0; j < steps; j++) {
-          const f = -k * (angle[i] - s.target) - c * s.v;
-          s.v += f * h;
-          angle[i] += s.v * h;
-        }
-        angle[i] = Math.max(-183, Math.min(3, angle[i]));
-        if (Math.abs(angle[i] - s.target) < 0.25 && Math.abs(s.v) < 6) { angle[i] = s.target; springs.delete(i); }
-        paint(i);
-      });
-      stack();
-      if (springs.size) raf = requestAnimationFrame(run);
-      else { raf = 0; label(); }
-    }
-    function springTo(i, target, v = 0, zeta = 1) {
-      springs.set(i, { target, v, zeta });
-      stack();
-      if (!raf) { last = performance.now(); raf = requestAnimationFrame(run); }
-    }
-    function turn(dir) {
-      const c = current();
-      if (dir > 0 && c < n) springTo(c, -180, 0, 1);
-      if (dir < 0 && c > 0) springTo(c - 1, 0, 0, 1);
-      label();
-    }
-    function goTo(target) {
-      const c = current();
-      if (target === c) return;
-      const dir = target > c ? 1 : -1;
-      const list = [];
-      if (dir > 0) for (let i = c; i < target; i++) list.push(i); else for (let i = c - 1; i >= target; i--) list.push(i);
-      list.forEach((i, k) => setTimeout(() => springTo(i, dir > 0 ? -180 : 0, 0, 1), k * 110));
-    }
-
-    prevBtn.addEventListener('click', () => turn(-1));
-    nextBtn.addEventListener('click', () => turn(1));
-    thumbs.forEach((b) => b.addEventListener('click', () => goTo(+b.dataset.go)));
-    book.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); turn(1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); }
-    });
-
-    // dragging: while the finger is down the page is the finger; on release a spring takes over
-    let drag = null;
-    book.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      drag = { x0: e.clientX, y0: e.clientY, id: e.pointerId, decided: false, i: -1, base: 0, hist: [] };
-    });
-    book.addEventListener('pointermove', (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.x0, dy = e.clientY - drag.y0;
-      if (!drag.decided) {
-        if (Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
-        if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }          // a scroll, not a turn
-        // catch a page that is still moving, otherwise pick by direction
-        let i = -1;
-        const movingIdx = [...springs.keys()];
-        if (movingIdx.length) i = dx < 0 ? Math.min(...movingIdx) : Math.max(...movingIdx);
-        if (i < 0) { const c = current(); i = dx < 0 ? (c < n ? c : -1) : (c > 0 ? c - 1 : -1); }
-        if (i < 0) { drag = null; return; }
-        springs.delete(i);
-        drag.decided = true; drag.i = i; drag.base = angle[i]; drag.x0 = e.clientX;
-        book.setPointerCapture(e.pointerId);
-        book.classList.add('is-dragging');
-      }
-      const scale = pageW() * (single() ? 0.95 : 1.55);
-      let a = drag.base + ((e.clientX - drag.x0) / scale) * 180;
-      if (a > 0) a = a * 0.2; if (a < -180) a = -180 + (a + 180) * 0.2;   // rubber band past the ends
-      angle[drag.i] = a;
-      paint(drag.i); stack();
-      drag.hist.push([e.timeStamp, e.clientX]);
-      if (drag.hist.length > 6) drag.hist.shift();
-    });
-    const release = (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      book.classList.remove('is-dragging');
-      if (!drag.decided) {                                          // a tap turns the page
-        const r = book.getBoundingClientRect();
-        const forward = single() ? e.clientX > r.left + r.width * 0.4 : e.clientX > r.left + r.width / 2;
-        drag = null;
-        if (e.type === 'pointerup') turn(forward ? 1 : -1);
-        return;
-      }
-      const h = drag.hist, scale = pageW() * (single() ? 0.95 : 1.55);
-      let v = 0;
-      if (h.length > 1) { const [t0, x0] = h[0], [t1, x1] = h[h.length - 1]; v = ((x1 - x0) / Math.max(1, t1 - t0)) * 1000 / scale * 180; }
-      const i = drag.i, a = angle[i];
-      let target = a < -90 ? -180 : 0;
-      if (v < -260) target = -180;                                  // a flick is enough
-      if (v > 260) target = 0;
-      drag = null;
-      springTo(i, target, v, 0.78);
+  /* ------------------------------------------------ a loupe over the drawings (mouse only) */
+  if (fine && !reduce) $$('.plate__frame').forEach((frame) => {
+    const img = $('img', frame), lens = $('.lens', frame);
+    const Z = 2.4;
+    let rect = null;
+    const enter = () => {
+      rect = frame.getBoundingClientRect();
+      lens.style.backgroundImage = `url("${frame.dataset.zoom}")`;
+      lens.style.backgroundSize = `${rect.width * Z}px ${rect.height * Z}px`;
+      frame.classList.add('is-looking');
     };
-    book.addEventListener('pointerup', release);
-    book.addEventListener('pointercancel', release);
+    frame.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') enter(); });
+    frame.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (!rect) enter();
+      const x = e.clientX - rect.left, y = e.clientY - rect.top, r = lens.offsetWidth / 2;
+      lens.style.translate = `${x}px ${y}px`;                         // the lens is the pointer: no easing
+      lens.style.backgroundPosition = `${r - x * Z}px ${r - y * Z}px`;
+    });
+    frame.addEventListener('pointerleave', () => { frame.classList.remove('is-looking'); rect = null; });
+    addEventListener('scroll', () => { rect = null; }, { passive: true });
+    img.draggable = false;
+  });
 
-    leaves.forEach((_, i) => paint(i));
-    stack(); label();
+  /* ------------------------------------------------ a drawing, full size */
+  const viewer = $('.viewer');
+  if (viewer) {
+    const vImg = $('.viewer__img', viewer), vScroll = $('.viewer__scroll', viewer), vClose = $('.viewer__close', viewer);
+    let opener = null;
+    const close = () => {
+      viewer.classList.remove('is-open');
+      root.style.overflow = '';
+      setTimeout(() => { viewer.hidden = true; vImg.src = ''; vImg.style.width = ''; }, reduce ? 0 : 240);
+      if (opener) opener.focus({ preventScroll: true });
+    };
+    $$('[data-zoom]').forEach((btn) => btn.addEventListener('click', () => {
+      opener = btn;
+      vImg.src = btn.dataset.zoom;
+      vImg.width = +btn.dataset.w; vImg.height = +btn.dataset.h;
+      vImg.alt = $('img', btn).alt;
+      viewer.classList.add('is-fit');
+      viewer.hidden = false;
+      root.style.overflow = 'hidden';
+      requestAnimationFrame(() => viewer.classList.add('is-open'));
+      vClose.focus({ preventScroll: true });
+    }));
+    // tap the drawing: from fit to full size, centred on the spot that was tapped
+    vImg.addEventListener('click', (e) => {
+      const r = vImg.getBoundingClientRect();
+      const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      const fit = viewer.classList.toggle('is-fit');
+      if (!fit) {
+        const w = +vImg.getAttribute('width');
+        vImg.style.width = Math.round(innerWidth < 700 ? Math.min(w * 2, Math.max(w, innerWidth * 3)) : w) + 'px';
+        requestAnimationFrame(() => {
+          vScroll.scrollLeft = vImg.offsetLeft + fx * vImg.offsetWidth - vScroll.clientWidth / 2;
+          vScroll.scrollTop = vImg.offsetTop + fy * vImg.offsetHeight - vScroll.clientHeight / 2;
+        });
+      } else vImg.style.width = '';
+    });
+    vClose.addEventListener('click', close);
+    viewer.addEventListener('click', (e) => { if (e.target === vScroll) close(); });
+    addEventListener('keydown', (e) => {
+      if (viewer.hidden) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'Tab') { e.preventDefault(); vClose.focus(); }      // the close button is the only stop
+    });
   }
 
   /* ------------------------------------------------ pencil marks under the pointer (desktop, first page) */
